@@ -271,12 +271,7 @@ class JMHPlugin implements Plugin<Project> {
             def archives = project.objects.newInstance(ServiceInjection).archiveOperations
             it.group = JMH_GROUP
             it.dependsOn JMH_TASK_COMPILE_GENERATED_CLASSES_NAME
-            it.inputs.files project.sourceSets.jmh.output
-            it.inputs.files project.sourceSets.main.output
             it.duplicatesStrategy = extension.duplicateClassesStrategy.get()
-            if (extension.includeTests.get()) {
-                it.inputs.files project.sourceSets.test.output
-            }
             it.from(runtimeConfiguration.elements.map {
                 it.collect { it.asFile }
                         .findAll { it.directory || it.name.toLowerCase().endsWith('.jar') }
